@@ -276,6 +276,13 @@ db:seed # Seeds the database with initial data
 db:setup # Sets up the database by running db:migrate and db:seed
 ```
 
+Team Members Name
+MSCSF26M002
+MSCSF26M003
+MSCSF26M004
+MSCSF26M006
+
+
 ## 📝 Note
 
 Developed as part of a university project, Campus Hub highlights my ability to create production-ready applications using the latest technologies and standards. The project is a testament to my skills in software development, showcasing my expertise in building scalable, maintainable, and secure applications. I hope you enjoy exploring Campus Hub and appreciate the effort that went into creating it.
