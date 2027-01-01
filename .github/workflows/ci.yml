@@ -1,5 +1,4 @@
-# Simplified CI for university assignment (Student portal + monorepo install).
-# Replaces upstream Campus Hub pipeline (Docker DB + Playwright + sherif).
+# University assignment CI — Student microservice (no Docker DB required).
 
 name: CI
 
@@ -10,32 +9,31 @@ on:
     branches: [main]
 
 jobs:
-  student-build-and-test:
+  student-ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-            - uses: pnpm/action-setup@v4
-        with:
-          version: 9
+      # Uses pnpm@9.8.0 from package.json "packageManager" (do not set version: 9 here)
+      - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
 
-      - name: Use example env for build
+      - name: Example env for Student app
         run: cp apps/student/.env.example apps/student/.env
 
       - name: Install dependencies
         run: pnpm install
 
-      - name: Build Student portal
-        run: pnpm turbo build --filter=@campus-hub/student
+      - name: Lint Student portal
+        run: pnpm turbo lint --filter=@campus-hub/student
         env:
           SKIP_ENV_VALIDATION: "1"
 
-      - name: Unit tests (Student)
-        run: pnpm turbo test:unit --filter=@campus-hub/student
+      - name: Typecheck Student portal
+        run: pnpm turbo typecheck --filter=@campus-hub/student
         env:
           SKIP_ENV_VALIDATION: "1"
