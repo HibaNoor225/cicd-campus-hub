@@ -8,6 +8,8 @@ import { GeistSans } from "geist/font/sans";
 
 import { Toaster } from "@campus-hub/ui/components/ui/sonner";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Student Portal",
   description: "Student Portal Microservice, built by Aryan.",
