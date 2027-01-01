@@ -7,7 +7,7 @@ import { Footer } from "~/components/footer";
 
 export default async function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-zinc-200 via-blue-200 to-zinc-200 dark:from-zinc-950 dark:via-blue-950 dark:to-zinc-950">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-orange-200 via-pink-200 to-yellow-100 dark:from-zinc-950 dark:via-purple-950 dark:to-zinc-950">
       {/* NAVBAR */}
       <div className="flex w-full items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
@@ -31,8 +31,7 @@ export default async function Home() {
             Welcome — CI/CD Assignment 2026
           </h1>
           <p className="mt-4 max-w-md text-balance text-center text-lg text-foreground">
-            This is a place where you can find info about and enrol in any of
-            the courses we offer.
+            Implemented a CI/CD pipeline for the Student Hub application using GitHub Actions. The pipeline automates the build, test, and deployment processes, ensuring that any changes made to the codebase are automatically tested and deployed to the staging environment. This enhances the development workflow by providing immediate feedback on code changes and reducing the risk of introducing bugs into production.
           </p>
           <div className="mt-8 flex gap-4">
             <Link href={"/signup"} className={buttonVariants()}>
